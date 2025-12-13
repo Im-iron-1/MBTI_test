@@ -30,12 +30,12 @@
         .progress-bar{
             background-color: green;
             height:20px;
-            width:12.5%;
+            width: {{(question_num/total_question_num)*100}}%;
             border-radius: 10px;
         }
         .question{
             color:#414141;
-            padding : 5px
+            padding : 15px
         }
         .options{
             width : 50%;
@@ -53,29 +53,19 @@
 </head>
 <body>
     <div class="container">
-        질문 1/8
+        질문 {{question_num}}/{{total_question_num}}
         <div class="progress">
             <div class="progress-bar"></div>
         </div>
         <div class="question">
-            혼자 활동하는 것보다 여러 사람이 함께 활동하는 것이 좋다
+            {{question_data['question']}}
         </div>
         <div class="options">
+            {% for option in question_data.options %}
             <div class="option">
-                <input type="radio" name="answer"/> 매우 그렇다
+                <input type="radio" name="answer"/> {{option.text}}
             </div>
-            <div class="option">
-                <input type="radio" name="answer"/> 그렇다
-            </div>
-            <div class="option">
-                <input type="radio" name="answer"/> 보통이다
-            </div>
-            <div class="option">
-                <input type="radio" name="answer"/> 아니다
-            </div>
-            <div class="option">
-                <input type="radio" name="answer"/> 매우 아니다
-            </div>
+            {% endfor %}
             <button type="submit" style="height:40px; width : 60px;border-radius:10px;background-color:rgb(167, 255, 236)">다음</button>
             <a style = "text-decoration: none;background-color: #245b60;color:rgb(65, 252, 180);padding: 10px;border-radius: 5px;"href="/result">결과 확인하기</a>
         </div>
@@ -83,15 +73,3 @@
 </body>
 </html>
 
-<!-- 질문 
- 1. 혼자 활동하는 것보다 여러 사람이 함께 활동하는 것이 좋다
- 2. 예술적인 면에 관심이 많다
- 3. 계획을 세우지 않고 여행하는 경우가 더 많다.
- 4. 사람들이 나를 잘 따르게 할 수 있다.
- 5. 모든 일은 철저한 규칙을 따르며 이루어져야 한다고 생각한다.
- 6. 새로운 일에 도전하는 것을 좋아한다.
- 7. 거짓말을 하지 않는다
- 8. 다른 사람과 함께 일하면 불편하다 -->
-
- <!-- 숙제:
-  다음문제로 가는 버튼 만들어오기 -->
