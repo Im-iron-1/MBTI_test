@@ -1,0 +1,107 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>결과 확인하기</title>
+    <style>
+        .body{
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .container{
+            text-align:center;
+            padding: 50px;
+            background: linear-gradient(-10deg, #82c6d0 20%, #a0cfb9 80%);
+            min-height :360px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: "bold";
+        }
+        .progress{
+            background-color: rgb(233, 245, 255);
+            height: 20px;
+            width: 100%;
+            border-radius: 15px;
+        }
+        .progress-bar{
+            background-color: green;
+            height:20px;
+            border-radius: 15px;
+        }
+        .scores {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width:600px;
+            gap: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .score-item {
+            background-color: white;
+            border-left: 4px solid green;
+            border-radius: 5px;
+            padding : 10px
+        }
+        .result{
+            font-size: 300%;
+            font-weight: 200;
+            color: rgb(0, 255, 213);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>당신의 MBTI 유형은</h1>
+        <div class="result">{{mbti_result}}</div>
+
+        <div>
+            <h3>{{mbti_result}}유형의 특징:</h3>
+            <div></div>
+        </div>
+
+        <div class="scores">
+            <!-- 외향성 내향성 -->
+            <div class="score-item">
+                <div>외향성(E) vs 내향성(I)</div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (scores['E'] / (scores['E'] + scores['I']) * 100) if (scores['E'] + scores['I']) > 0 else 50 }}%"></div>
+                </div>
+                <p>E : {{scores['E']}} | I : {{scores['I']}}</p>
+            </div>
+            <!-- 감각형 직관형 -->
+            <div class="score-item">
+                <div>감각형(S) vs 직관형(N)</div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (scores['S'] / (scores['S'] + scores['N']) * 100) if (scores['S'] + scores['N']) > 0 else 50 }}%"></div>
+                </div>
+                <p>S : {{scores['S']}} | N : {{scores['N']}}</p>
+            </div>
+            <!-- 사고형 감정형 -->
+            <div class="score-item">
+                <div>사고형(T) vs 감정형(F)</div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (scores['T'] / (scores['T'] + scores['F']) * 100) if (scores['T'] + scores['F']) > 0 else 50 }}%"></div>
+                </div>
+                <p>T : {{scores['T']}} | F : {{scores['F']}}</p>
+            </div>
+            <!-- 판단형 인식형 -->
+            <div class="score-item">
+                <div>판단형(J) vs 인식형(P)</div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (scores['J'] / (scores['J'] + scores['P']) * 100) if (scores['J'] + scores['P']) > 0 else 50 }}%"></div>
+                </div>
+                <p>J : {{scores['J']}} | P : {{scores['P']}}</p>
+            </div>
+        </div>
+        <a>다시 테스트 하기</a>
+    </div>
+</body>
+</html>
+
+<!-- 숙제 :
+ 다시 테스트하기 눌렀을 때 원래 페이지로 되돌아가기/스타일 해오기 -->
+<!-- 질문마다 선택했을 때 어떤 성향에 점수 몇점 줄 지 생각해오기 -->
