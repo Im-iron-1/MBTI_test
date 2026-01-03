@@ -1,5 +1,6 @@
 from flask import * # 파이선 라이브러리 불러오기(flask 전부)
 from questions import questions
+from mbti_type import mbti_type
 app = Flask(__name__)
 app.secret_key = '米津玄師'
 
@@ -22,17 +23,24 @@ def start_test():
     }
     return redirect(url_for('test'))
 
-@app.route("/test")
+@app.route("/test", methods=['GET', 'POST'])
 def test():
     if 'current_question' not in session:
         return redirect(url_for('home'))
     current_question_num = session['current_question']
-    question_data = questions[current_question_num]
-    return render_template('test.html',question_num = current_question_num + 1,question_data=question_data,total_question_num=len(questions))
+    
+    if request.method == 'POST':
+        session['current_question'] = current_question_num + 1
+        return redirect(url_for('test'))
+    else:
+        question_data = questions[current_question_num]
+        return render_template('test.html',question_num = current_question_num + 1,question_data=question_data,total_question_num=len(questions))
 
 @app.route("/result")
 def result():
     mbti_result = "ESTJ"
+    desc= mbti_type[mbti_result]
+    
     scores = {
             'E': 4,
             'I': 1,
@@ -43,7 +51,7 @@ def result():
             'J': 5,
             'P': 0
         }
-    return render_template('result.html',scores = scores,mbti_result = mbti_result)
+    return render_template('result.html',scores = scores,mbti_result = mbti_result, mbti_desc = desc)
 
 if __name__=='__main__':
     app.run(debug = True)   
