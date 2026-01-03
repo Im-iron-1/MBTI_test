@@ -57,18 +57,20 @@
         <div class="progress">
             <div class="progress-bar"></div>
         </div>
-        <div class="question">
-            {{question_data['question']}}
-        </div>
-        <div class="options">
-            {% for option in question_data.options %}
-            <div class="option">
-                <input type="radio" name="answer"/> {{option.text}}
+        <form method="POST">
+            <div class="question">
+                {{question_data['question']}}
             </div>
-            {% endfor %}
-            <button type="submit" style="height:40px; width : 60px;border-radius:10px;background-color:rgb(167, 255, 236)">다음</button>
-            <a style = "text-decoration: none;background-color: #245b60;color:rgb(65, 252, 180);padding: 10px;border-radius: 5px;"href="/result">결과 확인하기</a>
-        </div>
+            <div class="options">
+                {% for option in question_data.options %}
+                <div class="option">
+                    <input type="radio" name="answer"/> {{option.text}}
+                </div>
+                {% endfor %}
+                <button type="submit" style="height:40px; width : 60px;border-radius:10px;background-color:rgb(167, 255, 236)">다음</button>
+                <a style = "text-decoration: none;background-color: #245b60;color:rgb(65, 252, 180);padding: 10px;border-radius: 5px;"href="/result">결과 확인하기</a>
+            </div>
+        </form>
     </div>
 </body>
 </html>
